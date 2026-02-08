@@ -1,0 +1,7 @@
+services:
+  couplet:
+    image: xxmymxue/couplet:cpu20250411
+    container_name: couplet
+    ports:
+      - 1050:5000
+    command: python3 server.py

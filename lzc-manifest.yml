@@ -1,0 +1,22 @@
+lzc-sdk-version: "0.1"
+name: 写对联
+package: xyz.mxue.seq2seqcouplet
+version: 0.0.1
+description: seq2seq-couplet
+  是作者基于TensorFlow框架实现的开源项目，通过seq2seq模型自动生成中文对联。该项目将深度学习技术与传统文化结合，输入上联即可生成对仗工整的下联。
+homepage: https://github.com/wb14123/seq2seq-couplet
+author: wb14123
+application:
+  subdomain: seq2seqcouplet
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://couplet.xyz.mxue.seq2seqcouplet.lzcapp:5000/
+services:
+  couplet:
+    image: registry.lazycat.cloud/mxuexxmy/xxmymxue/couplet:e83cc0413f528d06
+    user: root
+    command: python3 server.py
